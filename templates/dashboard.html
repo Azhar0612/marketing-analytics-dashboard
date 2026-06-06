@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Marketing Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<h1>📊 Marketing Dashboard</h1>
+
+<form>
+<select name="channel">
+<option value="">🌍 All Channels</option>
+{% for c in channels %}
+<option value="{{c}}">{{c}}</option>
+{% endfor %}
+</select>
+
+<button>🔍 Filter</button>
+</form>
+
+<div class="cards">
+<div class="card">Campaigns: {{total}}</div>
+<div class="card">Avg ROI: {{roi}}</div>
+<div class="card">Best Channel: {{best}}</div>
+</div>
+
+<div class="grid">
+<div class="card"><canvas id="roi"></canvas></div>
+<div class="card"><canvas id="ctr"></canvas></div>
+<div class="card"><canvas id="conv"></canvas></div>
+<div class="card"><canvas id="cost"></canvas></div>
+<div class="card"><canvas id="revenue"></canvas></div>
+</div>
+
+<script>
+const roi = JSON.parse('{{ roi_data | tojson | safe }}');
+const ctr = JSON.parse('{{ ctr_data | tojson | safe }}');
+const conv = JSON.parse('{{ conv_data | tojson | safe }}');
+const cost = JSON.parse('{{ cost_data | tojson | safe }}');
+const revenue = JSON.parse('{{ revenue_data | tojson | safe }}');
+
+function makeChart(id, data){
+new Chart(document.getElementById(id), {
+type:'bar',
+data:{
+labels:Object.keys(data),
+datasets:[{
+data:Object.values(data),
+backgroundColor:[
+"#3b82f6",
+"#10b981",
+"#f59e0b",
+"#ef4444",
+"#8b5cf6",
+"#06b6d4",
+"#ec4899",
+"#84cc16"
+]
+}]
+},
+options:{
+plugins:{legend:{display:false}}
+}
+});
+}
+
+makeChart("roi", roi);
+makeChart("ctr", ctr);
+makeChart("conv", conv);
+makeChart("cost", cost);
+makeChart("revenue", revenue);
+</script>
+
+</body>
+</html>
